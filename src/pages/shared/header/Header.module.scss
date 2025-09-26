@@ -1,0 +1,52 @@
+@import '../../../styles/variables.scss';
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    margin-right: 20px;
+    svg {
+        width: 65px;
+        height: 55px;
+    }
+}
+
+.title {
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 25px;
+    color: $primary-color;
+}
+
+.change_theme {
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.input {
+    background-color: var(--input-background-default);
+    color: var(--text-color-default);
+    width: 194px;
+    height: 37px;
+    border: none;
+    border-radius: 10px;    
+    padding: 10px;
+    z-index: 100;
+    &::placeholder {
+        color: color-mix(in srgb, var(--text-color-default) 30%, transparent);
+    }
+
+    &:focus {
+        outline: none;
+    }
+}

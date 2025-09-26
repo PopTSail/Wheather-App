@@ -1,0 +1,44 @@
+import React from 'react'
+import s from './ThisDayInfo.module.scss'
+import cloud from '../../../../assets/images/cloud.png'
+import ThisDayItem from './ThisDayItem';
+
+const ThisDayInfo = ({ weather }) => {
+  const items = [
+    {
+      icon_id: 'temp',
+      name: 'Температура',
+      value: `${Math.round(weather.main.temp)}° ощущается как ${Math.round(
+        weather.main.feels_like
+      )}°`,
+    },
+    {
+      icon_id: 'pressure',
+      name: 'Давление',
+      value: `${Math.round(weather.main.pressure * 0.75)} мм рт. ст.`,
+    },
+    {
+      icon_id: 'precipitation',
+      name: 'Влажность',
+      value: `${weather.main.humidity}%`,
+    },
+    {
+      icon_id: 'wind',
+      name: 'Ветер',
+      value: `${Math.round(weather.wind.speed)} м/с`,
+    },
+  ];
+
+  return (
+    <div className={s.this_day_info}>
+        <div className={s.this_day_info_items}>
+          {items.map((item) => (
+            <ThisDayItem key={item.icon_id} item={item} />
+          ))}
+        </div>
+        <img className={s.cloud_img} src={cloud} alt="Облако" />
+    </div>
+  )
+}
+
+export default ThisDayInfo
